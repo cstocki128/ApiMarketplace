@@ -1,0 +1,31 @@
+server:
+  error:
+    include-message: always #incluye el mensaje de la excepción en la respuesta HTTP.
+    include-binding-errors: always #incluye los errores de validación de datos en la respuesta HTTP.
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:itemdb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: sa
+  h2:
+    console:
+      enabled: true #habilita y configura la *consola web de H2 Database
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: create  # ← Cambiar de create-drop a create
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true         # Queries formateadas
+        dialect: org.hibernate.dialect.H2Dialect
+        use_sql_comments: true   # Añade comentarios al SQL
+
+
+logging:
+  level: #Debug a nivel de "Debug"
+    com.marketplace: DEBUG
+    org.springframework.web: DEBUG

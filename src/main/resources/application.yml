@@ -1,0 +1,9 @@
+server:
+  port: {$PORT:8080}
+
+spring:
+  application:
+    name: item-detail-api
+  profiles:
+    active: ${PROFILE:dev}
+
