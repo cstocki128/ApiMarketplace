@@ -1,5 +1,6 @@
-package com.hackerrank.sample.dto;
+package com.hackerrank.sample.dto.request;
 
+import com.hackerrank.sample.dto.CategoryDto;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -31,8 +32,9 @@ public class CreateItemRequestDto {
     @NotNull
     private String condition;
 
+    @NotBlank(message = "category is required")
     @NotBlank
-    private String categoryId;
+    private CategoryDto category;
 
     @NotBlank(message = "User ID is required")
     private String sellerUserId;

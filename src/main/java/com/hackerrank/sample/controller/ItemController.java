@@ -1,60 +1,48 @@
 package com.hackerrank.sample.controller;
 
-import com.hackerrank.sample.model.Item;
+import com.hackerrank.sample.dto.ItemDto;
+import com.hackerrank.sample.dto.response.ItemDetailResponseDto;
 import com.hackerrank.sample.service.ItemService;
-import java.util.List;
-import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
+import com.hackerrank.sample.service.impl.ItemServiceImpl;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-//@RestController
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/items")
+@RequiredArgsConstructor
+@CrossOrigin(origins = "${app.cors.allowed-origins}")
+@Slf4j
 public class ItemController {
-//    @Autowired
-//    private ItemService itemService;
-//
-//    @GetMapping("/")
-//    @ResponseBody
-//    public String home() {
-//        return "Default Java 21 Project Home Page";
-//    }
-//
-//    @RequestMapping(value = "/model", method = RequestMethod.POST, consumes = "application/json")
-//    @ResponseStatus(HttpStatus.CREATED)
-//    public void createNewModel(@RequestBody @Valid Item item) {
-//        /* write your code here */
-//    }
-//
-//    @RequestMapping(value = "/erase", method = RequestMethod.DELETE)
-//    @ResponseStatus(HttpStatus.OK)
-//    public void deleteAllModels() {
-//        /* write your code here */
-//    }
-//
-//    @RequestMapping(value = "/model/{id}", method = RequestMethod.DELETE)
-//    @ResponseStatus(HttpStatus.OK)
-//    public void deleteModelById(@RequestParam Long id) {
-//        /* write your code here */
-//    }
-//
-//    @RequestMapping(value = "/model", method = RequestMethod.GET)
-//    @ResponseStatus(HttpStatus.OK)
-//    public List<Item> getAllModels() {
-//        /* write your code here */
-//        return List.of();
-//    }
-//
-//    @RequestMapping(value = "/model/{id}", method = RequestMethod.GET)
-//    @ResponseStatus(HttpStatus.OK)
-//    public Item getModelById(Long id) {
-//        /* write your code here */
-//        return null;
-//    }
+
+    private final ItemServiceImpl itemService;
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ItemDetailResponseDto> getItemDetail(@PathVariable Long id) {
+        log.info("GET /api/items/{}", id);
+        ItemDetailResponseDto response = itemService.getItemById(id);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/seller/{sellerId}")
+    public ResponseEntity<List<ItemDetailResponseDto>> getSellerItems(@PathVariable Long sellerId) {
+        log.info("GET /api/items/seller/{}", sellerId);
+        List<ItemDetailResponseDto> response = itemService.getSellerItems(sellerId);
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("")
+    public ResponseEntity<List<ItemDto>> getItems() {
+        log.info("GET /api/items");
+        List<ItemDto> response = itemService.getAllItems();
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/health")
+    public ResponseEntity<String> health() {
+        return ResponseEntity.ok("API is running");
+    }
 }

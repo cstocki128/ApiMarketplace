@@ -30,10 +30,6 @@ public class Review { //Se limita los reviews a unicamente estar asociados al it
     @JoinColumn(name = "reviewer_id", nullable = false)
     private User reviewer;
 
-    @Column(nullable = false)
-    private Long userId;
-
-    private String userNickname;
 
     @Column(nullable = false)
     private Integer rating;

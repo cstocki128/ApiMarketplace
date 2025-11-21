@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 @Builder
 public class PictureDto {
-    private String id;
+    private Long id;
     private String url;
     private String secureUrl;
 }

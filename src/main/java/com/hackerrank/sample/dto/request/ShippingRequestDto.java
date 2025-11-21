@@ -1,4 +1,4 @@
-package com.hackerrank.sample.dto;
+package com.hackerrank.sample.dto.request;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

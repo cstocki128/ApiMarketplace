@@ -2,20 +2,26 @@ server:
   error:
     include-message: always #incluye el mensaje de la excepción en la respuesta HTTP.
     include-binding-errors: always #incluye los errores de validación de datos en la respuesta HTTP.
+app:
+  cors:
+    allowed-origins: http://localhost:3000
 
 spring:
   datasource:
     url: jdbc:h2:mem:itemdb
     driver-class-name: org.h2.Driver
     username: sa
-    password: sa
+    password:
   h2:
     console:
       enabled: true #habilita y configura la *consola web de H2 Database
       path: /h2-console
+  sql:
+    init:
+      mode: always
   jpa:
     hibernate:
-      ddl-auto: create  # ← Cambiar de create-drop a create
+      ddl-auto: create-drop  # ← Cambiar de create-drop a create
     show-sql: true
     defer-datasource-initialization: true
     properties:

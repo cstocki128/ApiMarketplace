@@ -1,7 +1,9 @@
-package com.hackerrank.sample.dto;
+package com.hackerrank.sample.dto.response;
 
+import com.hackerrank.sample.dto.*;
 import lombok.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.*;
 
@@ -13,9 +15,8 @@ public class ItemDetailResponseDto {
     private String id;
     private String title;
     private String description;
-    private PriceInfoDto price;
+    private BigDecimal price;
     private Integer availableQuantity;
-    private Integer soldQuantity;
     private String condition;
     private String status;
     private SellerDto seller;
@@ -24,9 +25,6 @@ public class ItemDetailResponseDto {
     private List<AttributeDto> attributes;
     private ShippingDto shipping;
     private Set<String> tags;
-    private String warranty;
-    private RatingInfoDto rating;
     private LocalDateTime createdAt;
     private LocalDateTime publishedAt;
-    private String permalink;
 }

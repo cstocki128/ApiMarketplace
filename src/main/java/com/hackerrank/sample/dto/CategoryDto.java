@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 @Builder
 public class CategoryDto {
-    private String id;
+    private Long id;
     private String name;
     private String path;
 }

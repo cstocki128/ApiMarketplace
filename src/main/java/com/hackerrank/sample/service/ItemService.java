@@ -1,16 +1,14 @@
 package com.hackerrank.sample.service;
 
-import com.hackerrank.sample.model.Item;
+import com.hackerrank.sample.dto.ItemDto;
+import com.hackerrank.sample.dto.response.ItemDetailResponseDto;
 
 import java.util.List;
 
+//Interface de display items
 public interface ItemService {
-    void deleteAllModels();
-    void deleteModelById(Long id);
 
-    void createModel(Item item);
+    ItemDetailResponseDto getItemById(Long id);
 
-    Item getModelById(Long id);
-
-    List<Item> getAllModels();
+    List<ItemDto> getAllItems();
 }

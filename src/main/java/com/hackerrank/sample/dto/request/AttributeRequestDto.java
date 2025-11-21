@@ -1,4 +1,4 @@
-package com.hackerrank.sample.dto;
+package com.hackerrank.sample.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;

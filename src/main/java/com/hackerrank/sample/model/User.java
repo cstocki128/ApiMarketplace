@@ -18,6 +18,7 @@ import java.util.List;
 public class User { //User simplificado para no escapar del alcance del test.
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, unique = true)
@@ -46,5 +47,11 @@ public class User { //User simplificado para no escapar del alcance del test.
     @OneToMany(mappedBy = "reviewer", cascade = CascadeType.ALL)
     private List<Review> reviewsWritten = new ArrayList<>();
 
+    public String getFullName() {
+        if (firstName != null && lastName != null) {
+            return firstName + " " + lastName;
+        }
+        return username;
+    }
 }
 

@@ -22,6 +22,7 @@ import org.springframework.data.annotation.LastModifiedDate;
 @AllArgsConstructor
 @Builder
 public class Item implements Serializable {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -49,6 +50,9 @@ public class Item implements Serializable {
     @CollectionTable(name = "item_pictures", joinColumns = @JoinColumn(name = "item_id"))
     private List<Picture> pictures = new ArrayList<>();
 
+    @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Attribute> attributes = new ArrayList<>();
+
     @Embedded //No crea tabla aparte
     private Shipping shipping;
 
@@ -63,9 +67,6 @@ public class Item implements Serializable {
     @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();
 
-    private Double averageRating;
-
-    private Integer totalReviews;
 
     @CreatedDate
     private LocalDateTime createdAt;
