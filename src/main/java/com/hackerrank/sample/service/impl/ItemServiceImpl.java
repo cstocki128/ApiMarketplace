@@ -4,6 +4,7 @@ package com.hackerrank.sample.service.impl;
 import com.hackerrank.sample.dto.ItemDto;
 import com.hackerrank.sample.dto.response.ItemDetailResponseDto;
 import com.hackerrank.sample.exception.ItemNotFoundException;
+import com.hackerrank.sample.exception.UserNotFoundException;
 import com.hackerrank.sample.mapper.ItemMapper;
 import com.hackerrank.sample.model.Item;
 import com.hackerrank.sample.repository.ItemRepository;
@@ -32,7 +33,7 @@ public class ItemServiceImpl implements ItemService {
     public ItemDetailResponseDto getItemById(Long itemId) {
         log.info("Fetching item detail for id: {}", itemId);
 
-        Item item = itemRepository.findById(String.valueOf(itemId))
+        Item item = itemRepository.findById(itemId)
                 .orElseThrow(() -> new ItemNotFoundException("Item not found: " + itemId));
 
         return itemMapper.toDetailResponse(item);
@@ -46,20 +47,22 @@ public class ItemServiceImpl implements ItemService {
         List<Item> itemList = itemRepository.findAll();
 
         return itemList.stream()
-                .map(item -> itemMapper.toItemDto(item))
+                .map(itemMapper::toItemDto)
                 .collect(Collectors.toList());
 
     }
 
 
     @Transactional(readOnly = true)
-    public List<ItemDetailResponseDto> getSellerItems(Long sellerId) {
+    public List<ItemDto> getSellerItems(Long sellerId) {
         log.info("Fetching items for seller: {}", sellerId);
 
         List<Item> items = itemRepository.findBySellerId(sellerId);
 
+        if (items.isEmpty())  throw new UserNotFoundException("User Not Found " + sellerId);
+
         return items.stream()
-                .map(itemMapper::toDetailResponse)
+                .map(itemMapper::toItemDto)
                 .collect(Collectors.toList());
     }
 }

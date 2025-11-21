@@ -1,5 +1,6 @@
 package com.hackerrank.sample.exception;
 
+import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,7 +10,10 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
@@ -56,6 +60,32 @@ public class GlobalExceptionHandler {
             .build();
 
     return ResponseEntity.status(HttpStatus.FORBIDDEN).body(error);
+  }
+
+  // Para validaciones en @PathVariable y @RequestParam
+  @ExceptionHandler(ConstraintViolationException.class)
+  public ResponseEntity<ErrorResponseDto> handleConstraintViolation(
+          ConstraintViolationException ex) {
+
+    List<String> details = new ArrayList<>();
+    ex.getConstraintViolations().forEach(violation -> {
+      String propertyPath = violation.getPropertyPath().toString();
+      // Extrae solo el nombre del parámetro (ej: "getUserById.id" -> "id")
+      String fieldName = propertyPath.substring(propertyPath.lastIndexOf('.') + 1);
+      String detail = fieldName + ": " + violation.getMessage();
+      details.add(detail);
+    });
+
+    ErrorResponseDto errorResponse = ErrorResponseDto.builder()
+            .message("Validation failed")
+            .error("VALIDATION_ERROR")
+            .status(HttpStatus.BAD_REQUEST.value())
+            .timestamp(LocalDateTime.now())
+            .details(details)
+            .build();
+
+
+    return ResponseEntity.badRequest().body(errorResponse);
   }
 
   @ExceptionHandler(MethodArgumentNotValidException.class)

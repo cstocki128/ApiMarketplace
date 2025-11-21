@@ -5,46 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="17415672-52aa-4a37-b4b8-7f19037bc7d0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/item-detail-api.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/sample.iml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/ItemDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/request/CreateReviewRequestDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/request/CreateUserRequestDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/response/ReviewResponseDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/response/UserResponseDto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/ItemNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/UnauthorizedException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/UserNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/mapper/ItemMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/mapper/ReviewMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/mapper/UserMapper.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/service/impl/ItemServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/controller/ItemController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/controller/ItemController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/AttributeDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/AttributeDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/AttributeRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/request/AttributeRequestDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/CategoryDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/CategoryDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/CreateItemRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/request/CreateItemRequestDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/ErrorResponseDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/response/ErrorResponseDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/ItemDetailResponseDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/response/ItemDetailResponseDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/PictureDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/PictureDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/PriceInfoDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/RatingInfoDto.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/SellerDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/SellerDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/ShippingRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/request/ShippingRequestDto.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/BadResourceRequestException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/NoSuchResourceFoundException.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/model/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/model/Item.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/model/Review.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/model/Review.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/model/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/model/User.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/service/ItemService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/service/ItemService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/service/ItemServiceImpl.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application-dev.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/import.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/import.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/repository/ItemRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/repository/ItemRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/service/impl/ItemServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/service/impl/ItemServiceImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,9 +27,9 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 5
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 5
+}</component>
   <component name="ProjectId" id="35ljN6bPq5DjkzpEAMf4owgbpI7" />
   <component name="ProjectLevelVcsManager">
     <ConfirmationsSetting value="2" id="Add" />
@@ -78,9 +43,10 @@
     "Application.MeliTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "git-widget-placeholder": "dev",
+    "git-widget-placeholder": "master",
     "ignore.virus.scanning.warn.message": "true",
     "project.structure.last.edited": "Modules",
     "project.structure.proportion": "0.15",
