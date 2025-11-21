@@ -34,6 +34,7 @@ public class CacheConfig {
 
                 // Caché para Reviews
                 buildCache("Reviews", 500, 30)
+
         );
 
         cacheManager.setCaches(caches);

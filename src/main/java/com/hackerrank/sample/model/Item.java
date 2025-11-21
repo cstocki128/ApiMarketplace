@@ -16,7 +16,18 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 
 @Entity
-@Table(name = "items")
+@Table(name = "items",
+        indexes = { //Indices para mejorar aun mas la performance.
+                @Index(name = "idx_items_condition", columnList = "condition"),
+                @Index(name = "idx_items_status", columnList = "status"),
+                @Index(name = "idx_items_price", columnList = "price"), //Puede servir para rangos de precios
+                @Index(name = "idx_items_category", columnList = "category_id"),
+                @Index(name = "idx_items_seller", columnList = "seller_id"),
+                @Index(name = "idx_items_category_price", columnList = "category_id, price"), //compuestos para posibles consultas
+                @Index(name = "idx_items_seller_status", columnList = "seller_id, status") //compuestos para posibles consultas
+        })
+
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

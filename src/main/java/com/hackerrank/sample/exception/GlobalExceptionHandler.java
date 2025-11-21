@@ -7,8 +7,11 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
 import com.hackerrank.sample.dto.response.ErrorResponseDto;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -88,6 +91,54 @@ public class GlobalExceptionHandler {
     return ResponseEntity.badRequest().body(errorResponse);
   }
 
+  @ExceptionHandler(ValidationException.class)
+  public ResponseEntity<ErrorResponseDto> ValidationException(ValidationException ex) {
+    log.error("VALIDATION_ERROR: {}", ex.getMessage());
+
+
+    ErrorResponseDto error = ErrorResponseDto.builder()
+            .message(ex.getMessage())
+            .error("VALIDATION_ERROR")
+            .status(HttpStatus.BAD_REQUEST.value())
+            .timestamp(LocalDateTime.now())
+            .build();
+
+    return ResponseEntity.badRequest().body(error);
+  }
+
+
+
+  @ExceptionHandler(MissingServletRequestParameterException.class)
+  public ResponseEntity<ErrorResponseDto> handleMissingParameterErrors(MissingServletRequestParameterException ex) {
+    log.error("MISSING_PARAMETER_ERROR: {}", ex.getMessage());
+
+    ErrorResponseDto error = ErrorResponseDto.builder()
+            .message(ex.getMessage())
+            .error("MISSING_PARAMETER_ERROR")
+            .status(HttpStatus.BAD_REQUEST.value())
+            .timestamp(LocalDateTime.now())
+            .build();
+
+    return ResponseEntity.badRequest().body(error);
+  }
+
+
+  @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+  public ResponseEntity<ErrorResponseDto> handleValidationTypeError(MethodArgumentTypeMismatchException ex) {
+    log.error("VALIDATION_TYPE_ERROR: {}", ex.getMessage());
+
+
+    ErrorResponseDto error = ErrorResponseDto.builder()
+            .message(ex.getMessage())
+            .error("VALIDATION_TYPE_ERROR")
+            .status(HttpStatus.BAD_REQUEST.value())
+            .timestamp(LocalDateTime.now())
+            .build();
+
+    return ResponseEntity.badRequest().body(error);
+  }
+
+
   @ExceptionHandler(MethodArgumentNotValidException.class)
   public ResponseEntity<ErrorResponseDto> handleValidationErrors(MethodArgumentNotValidException ex) {
     log.error("Validation error: {}", ex.getMessage());
@@ -134,4 +185,8 @@ public class GlobalExceptionHandler {
 
     return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
   }
+
+
+
+
 }

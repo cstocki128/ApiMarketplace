@@ -11,6 +11,7 @@ import com.hackerrank.sample.repository.ItemRepository;
 import com.hackerrank.sample.repository.UserRepository;
 
 import com.hackerrank.sample.service.ItemService;
+import io.micrometer.tracing.annotation.NewSpan;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cache.annotation.Cacheable;
@@ -21,6 +22,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -36,6 +38,7 @@ public class ItemServiceImpl implements ItemService {
     @Override
     @Transactional(readOnly = true)
     @Cacheable(value = "items", key = "#itemId") //Se agrega Cache personalizado
+    @NewSpan("getItemById-Service")
     public ItemDetailResponseDto getItemById(Long itemId) {
         log.info("Fetching item detail for id: {}", itemId); //Info para verificar si esta accediendo a BD o usa cache
         Item item = itemRepository.findById(itemId)
@@ -46,6 +49,7 @@ public class ItemServiceImpl implements ItemService {
     @Override
     @Transactional(readOnly = true) //Como es consulta sin filtros se hace cache por página
     @Cacheable(value = "itemsList", key = "#page + '_' + #size + '_' + #sortBy")
+    @NewSpan("getAllItems-Service")
     public Page<ItemDto> getAllItems(int page, int size, String sortBy) {
         log.info("Fetching all items"); //Info para verificar si esta accediendo a BD o usa cache
         Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
@@ -57,6 +61,7 @@ public class ItemServiceImpl implements ItemService {
 
     @Transactional(readOnly = true)
     @Cacheable(value = "itemsList", key = "#sellerId") //Se agrega Cache personalizado
+    @NewSpan("getSellerItems-Service")
     public List<ItemDto> getSellerItems(Long sellerId) {
         log.info("Fetching items for seller: {}", sellerId); //Info para verificar si esta accediendo a BD o usa cache
         List<Item> items = itemRepository.findBySellerId(sellerId);
@@ -65,4 +70,16 @@ public class ItemServiceImpl implements ItemService {
                 .map(itemMapper::toItemDto)
                 .collect(Collectors.toList());
     }
+
+    @Transactional(readOnly = true)
+    @Cacheable(value = "itemsList", key = "{#min, #max}" ) //Se agrega Cache personalizado
+    @NewSpan("getItemsByPriceRange-Service")
+    public List<ItemDto> getItemsByPriceRange(BigDecimal min, BigDecimal max) {
+        log.info("Fetching items between price: ", min , "and", max); //Info para verificar si esta accediendo a BD o usa cache
+        return itemRepository.findByPriceBetween(min, max).stream()
+                .map(itemMapper::toItemDto)
+                .collect(Collectors.toList());
+    }
+
+
 }

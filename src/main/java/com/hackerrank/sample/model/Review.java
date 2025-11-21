@@ -10,7 +10,13 @@ import org.springframework.data.annotation.CreatedDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "reviews")
+@Table(name = "reviews",
+    indexes = {
+        @Index(name = "idx_reviews_item_id", columnList = "item_id"),
+        @Index(name = "idx_reviews_reviewer_id", columnList = "reviewer_id"),
+        @Index(name = "idx_reviews_item_reviewer", columnList = "item_id, reviewer_id")
+    }
+)
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

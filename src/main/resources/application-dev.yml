@@ -30,8 +30,15 @@ spring:
         dialect: org.hibernate.dialect.H2Dialect
         use_sql_comments: true   # Añade comentarios al SQL
 
+tracing:
+  sampling:
+    probability: 1.0  # 100% en dev, 0.1 en prod
+
 
 logging:
-  level: #Debug a nivel de "Debug"
-    com.marketplace: DEBUG
+  pattern:
+    level: "%5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}]"
+  level:
+    com.hackerrank: DEBUG
     org.springframework.web: DEBUG
+    io.micrometer.tracing: DEBUG

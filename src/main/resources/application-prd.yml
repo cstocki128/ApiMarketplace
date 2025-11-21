@@ -15,6 +15,7 @@ spring:
         dialect: org.hibernate.dialect.H2Dialect
 
 logging:
-  level: #Solo a partir de "INFO"
-    com.marketplace: INFO
+  level:
+    com.hackerrank: INFO
     org.springframework.web: INFO
+    io.micrometer.tracing: INFO

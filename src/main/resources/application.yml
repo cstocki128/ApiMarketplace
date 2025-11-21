@@ -7,7 +7,7 @@ server:
 
 spring:
   application:
-    name: item-detail-api
+    name: items-api
   profiles:
     active: ${PROFILE:dev}
 
@@ -15,12 +15,23 @@ management: #Monitoreo
   endpoints:
     web:
       exposure:
-        include: health,metrics,prometheus
+        include: health,info,metrics,prometheus
   endpoint:
     health:
       show-details: always
   metrics:
     tags:
       application: ${spring.application.name}
+    export:
+      prometheus:
+        enabled: true
+  tracing:
+    sampling:
+      probability: 1.0  # 100% sampling en dev
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+
+
 
 
