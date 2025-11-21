@@ -27,4 +27,5 @@ public class ItemDetailResponseDto {
     private Set<String> tags;
     private LocalDateTime createdAt;
     private LocalDateTime publishedAt;
+    private Long version;
 }

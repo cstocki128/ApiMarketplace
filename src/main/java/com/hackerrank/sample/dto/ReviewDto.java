@@ -18,4 +18,5 @@ public class ReviewDto {
     private Integer likes;
     private String sellerResponse;
     private LocalDateTime sellerResponseAt;
+    private Long version;
 }

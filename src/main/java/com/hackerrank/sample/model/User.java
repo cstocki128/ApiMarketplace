@@ -39,6 +39,9 @@ public class User { //User simplificado para no escapar del alcance del test.
 
     private String phone;
 
+    @Version  // clave para ETags
+    @Column(name = "version", nullable = false)
+    private Long version = 0L;  //Valor por defecto 0
 
     // Relaciones
     @OneToMany(mappedBy = "seller", cascade = CascadeType.ALL)

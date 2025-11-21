@@ -2,6 +2,7 @@ package com.hackerrank.sample.service;
 
 import com.hackerrank.sample.dto.ItemDto;
 import com.hackerrank.sample.dto.response.ItemDetailResponseDto;
+import org.springframework.data.domain.Page;
 
 import java.util.List;
 
@@ -10,5 +11,5 @@ public interface ItemService {
 
     ItemDetailResponseDto getItemById(Long id);
 
-    List<ItemDto> getAllItems();
+    Page<ItemDto> getAllItems(int page, int size, String sortBy);
 }

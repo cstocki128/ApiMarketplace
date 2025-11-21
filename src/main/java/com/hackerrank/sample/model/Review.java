@@ -45,4 +45,8 @@ public class Review { //Se limita los reviews a unicamente estar asociados al it
     private Integer likes;
 
     private Integer dislikes;
+
+    @Version  // clave para ETags
+    @Column(name = "version", nullable = false)
+    private Long version = 0L;  //Valor por defecto 0
 }

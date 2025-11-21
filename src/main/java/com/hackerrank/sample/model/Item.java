@@ -67,6 +67,9 @@ public class Item implements Serializable {
     @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();
 
+    @Version  // clave para ETags
+    @Column(name = "version", nullable = false)
+    private Long version = 0L;  //Valor por defecto 0
 
     @CreatedDate
     private LocalDateTime createdAt;

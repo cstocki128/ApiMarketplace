@@ -1,9 +1,26 @@
 server:
   port: {$PORT:8080}
+  compression: #Se agrega compresión gzip
+    enabled: true
+    mime-types: application/json
+    min-response-size: 1024
 
 spring:
   application:
     name: item-detail-api
   profiles:
     active: ${PROFILE:dev}
+
+management: #Monitoreo
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
 

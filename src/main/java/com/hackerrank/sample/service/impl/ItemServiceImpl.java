@@ -13,6 +13,11 @@ import com.hackerrank.sample.repository.UserRepository;
 import com.hackerrank.sample.service.ItemService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,37 +35,32 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     @Transactional(readOnly = true)
+    @Cacheable(value = "items", key = "#itemId") //Se agrega Cache personalizado
     public ItemDetailResponseDto getItemById(Long itemId) {
-        log.info("Fetching item detail for id: {}", itemId);
-
+        log.info("Fetching item detail for id: {}", itemId); //Info para verificar si esta accediendo a BD o usa cache
         Item item = itemRepository.findById(itemId)
                 .orElseThrow(() -> new ItemNotFoundException("Item not found: " + itemId));
-
         return itemMapper.toDetailResponse(item);
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public List<ItemDto> getAllItems() {
-        log.info("Fetching all items detail");
-
-        List<Item> itemList = itemRepository.findAll();
-
-        return itemList.stream()
-                .map(itemMapper::toItemDto)
-                .collect(Collectors.toList());
+    @Transactional(readOnly = true) //Como es consulta sin filtros se hace cache por página
+    @Cacheable(value = "itemsList", key = "#page + '_' + #size + '_' + #sortBy")
+    public Page<ItemDto> getAllItems(int page, int size, String sortBy) {
+        log.info("Fetching all items"); //Info para verificar si esta accediendo a BD o usa cache
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
+        Page<Item> itemsPage = itemRepository.findAll(pageable);
+        return itemsPage.map(itemMapper::toItemDto);
 
     }
 
 
     @Transactional(readOnly = true)
+    @Cacheable(value = "itemsList", key = "#sellerId") //Se agrega Cache personalizado
     public List<ItemDto> getSellerItems(Long sellerId) {
-        log.info("Fetching items for seller: {}", sellerId);
-
+        log.info("Fetching items for seller: {}", sellerId); //Info para verificar si esta accediendo a BD o usa cache
         List<Item> items = itemRepository.findBySellerId(sellerId);
-
         if (items.isEmpty())  throw new UserNotFoundException("User Not Found " + sellerId);
-
         return items.stream()
                 .map(itemMapper::toItemDto)
                 .collect(Collectors.toList());

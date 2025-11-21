@@ -15,4 +15,5 @@ public class ItemDto {
     private BigDecimal price;
     private ItemCondition condition;
     private ItemStatus status;
+    private Long version;
 }
