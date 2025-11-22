@@ -2,8 +2,10 @@ package com.hackerrank.sample.exception;
 
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.FieldError;
 import com.hackerrank.sample.dto.response.ErrorResponseDto;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -106,7 +108,35 @@ public class GlobalExceptionHandler {
     return ResponseEntity.badRequest().body(error);
   }
 
+  @ExceptionHandler(AccessDeniedException.class)
+  public ResponseEntity<ErrorResponseDto> AccessDeniedException(AccessDeniedException ex) {
+    log.error("UNAUTHORIZED_ERROR: {}", ex.getMessage());
 
+
+    ErrorResponseDto error = ErrorResponseDto.builder()
+            .message(ex.getMessage())
+            .error("UNAUTHORIZED_ERROR")
+            .status(HttpStatus.FORBIDDEN.value())
+            .timestamp(LocalDateTime.now())
+            .build();
+
+    return ResponseEntity.status(403).body(error);
+  }
+
+
+  @ExceptionHandler(DataIntegrityViolationException.class)
+  public ResponseEntity<ErrorResponseDto> DataIntegrityViolationException(DataIntegrityViolationException ex) {
+    log.error("DATA_INTEGRITY_ERROR: {}", ex.getMessage());
+
+    ErrorResponseDto error = ErrorResponseDto.builder()
+            .message("Error de integridad de datos")
+            .error("DATA_INTEGRITY_ERROR")
+            .status(HttpStatus.BAD_REQUEST.value())
+            .timestamp(LocalDateTime.now())
+            .build();
+
+    return ResponseEntity.badRequest().body(error);
+  }
 
   @ExceptionHandler(MissingServletRequestParameterException.class)
   public ResponseEntity<ErrorResponseDto> handleMissingParameterErrors(MissingServletRequestParameterException ex) {
