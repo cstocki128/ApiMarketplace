@@ -2,9 +2,7 @@ package com.hackerrank.sample.controller;
 
 import com.hackerrank.sample.dto.ItemDto;
 import com.hackerrank.sample.dto.response.ItemDetailResponseDto;
-import com.hackerrank.sample.exception.GlobalExceptionHandler;
 import com.hackerrank.sample.exception.ValidationException;
-import com.hackerrank.sample.service.ItemService;
 import com.hackerrank.sample.service.impl.ItemServiceImpl;
 import io.micrometer.tracing.Tracer;
 import io.swagger.v3.oas.annotations.Operation;
@@ -14,26 +12,23 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.ErrorResponse;
-import org.springframework.web.bind.MethodArgumentNotValidException;
+
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.context.request.WebRequest;
 import io.micrometer.tracing.Span;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 @RestController
@@ -62,30 +57,24 @@ public class ItemController {
                             mediaType = "application/json",
                             schema = @Schema(implementation = ItemDetailResponseDto.class)
                     )
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Error de datos",
-                    content = @Content(
-                            mediaType = "application/json"
-                    )
             )
     })
     @PreAuthorize("isAuthenticated()") //Seguridad
     @GetMapping("/{id}")
     public ResponseEntity<ItemDetailResponseDto> getItemDetail(
             @Parameter(description = "Id de items (Obligatorio)", example = "0")
-            @NotNull @Positive(message = "Id cannot be null.") @PathVariable Long id, WebRequest request) {
+            @NotNull @Positive(message = "Id cannot be null.") @PathVariable Long id, WebRequest request)
+            throws ExecutionException, InterruptedException {
 
         Span span = tracer.nextSpan().name("getItemDetail-controller").start(); //Span personalizado
 
-        try (Tracer.SpanInScope ws = tracer.withSpan(span)) {
+        try (Tracer.SpanInScope ws = tracer.withSpan(span)) {//trace span
             log.info("GET /api/items/{}", id);
 
             // Sub-span para cargar el item
             Span sub = tracer.nextSpan().name("db-load-item").start();
             ItemDetailResponseDto response;
-            try (Tracer.SpanInScope ws2 = tracer.withSpan(sub)) {
+            try (Tracer.SpanInScope ws2 = tracer.withSpan(sub)) { //sub span
                 response = itemService.getItemById(id);
             } finally {
                 sub.end();
@@ -122,21 +111,14 @@ public class ItemController {
                             mediaType = "application/json",
                             schema = @Schema(implementation = ItemDto.class)
                     )
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Error de datos",
-                    content = @Content(
-                            mediaType = "application/json"
-//                            schema = @Schema(implementation = ErrorResponse.class)
-                    )
             )
     })
     @PreAuthorize("isAuthenticated()") //Seguridad
     @GetMapping("/seller/{sellerId}")
     public ResponseEntity<List<ItemDto>> getSellerItems(
             @Parameter(description = "Id de vendedor (Obligatorio)", example = "0")
-            @NotNull @Positive(message = "Id cannot be null.") @PathVariable Long sellerId) {
+            @NotNull @Positive(message = "Id cannot be null.") @PathVariable Long sellerId)
+            throws ExecutionException, InterruptedException{
 
         log.info("GET /api/items/seller/{}", sellerId);
         List<ItemDto> response = itemService.getSellerItems(sellerId);
@@ -159,14 +141,6 @@ public class ItemController {
                             mediaType = "application/json",
                             schema = @Schema(implementation = ItemDto.class)
                     )
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Parámetros de paginación inválidos",
-                    content = @Content(
-                            mediaType = "application/json"
-//                            schema = @Schema(implementation = ErrorResponse.class)
-                    )
             )
     })
     @PreAuthorize("isAuthenticated()") //Seguridad
@@ -175,11 +149,11 @@ public class ItemController {
             @Parameter(description = "Nro de página (default = 0)", example = "0")
             @RequestParam(defaultValue = "0") int page,
             @Parameter(description = "Cantidad de registros (default = 20)", example = "20")
-            @RequestParam(defaultValue = "20") int size, //Valores por default para no traer todo.
-            @Parameter(description = "Ordenado por (default = Id)", example = "Id")
-            @RequestParam(defaultValue = "id") String sortBy) {
+            @RequestParam(defaultValue = "20") int size ) //Valores por default para no traer todo.
+            throws ExecutionException, InterruptedException{
+
         log.info("GET /api/items");
-        Page<ItemDto> response = itemService.getAllItems(page, size, sortBy);
+        Page<ItemDto> response = itemService.getAllItems(page, size, "Id");
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(2, TimeUnit.MINUTES))  //Cache HTTP
                 .body(response);
@@ -199,14 +173,6 @@ public class ItemController {
                             mediaType = "application/json",
                             schema = @Schema(implementation = ItemDto.class)
                     )
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Error de datos",
-                    content = @Content(
-                            mediaType = "application/json"
-//                            schema = @Schema(implementation = ErrorResponse.class)
-                    )
             )
     })
     @PreAuthorize("isAuthenticated()") //Seguridad
@@ -215,13 +181,10 @@ public class ItemController {
             @Parameter(description = "Precio mínimo(Obligatorio)", example = "0")
             @NotNull @Positive(message = "Id no puede ser nulo.") @RequestParam(required = true) int min,
             @Parameter(description = "Precio máximo(Obligatorio)", example = "0")
-            @NotNull @Positive(message = "Id no puede ser nulo.") @RequestParam(required = true) int max
-    ) {
-        if (min > max) {
-            throw new ValidationException("The minimum field cannot be less than the maximum field");
-        }
+            @NotNull @Positive(message = "Id no puede ser nulo.") @RequestParam(required = true) int max)
+            throws ExecutionException, InterruptedException{
 
-        log.info("GET /api/items/price/?min=", min,"&max=", max);
+        log.info("GET /api/items/price/?min= {} &max= {}",min, max);
         List<ItemDto> response = itemService.getItemsByPriceRange(BigDecimal.valueOf(min),BigDecimal.valueOf(max));
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.maxAge(2, TimeUnit.MINUTES))  //Cache HTTP

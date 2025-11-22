@@ -5,6 +5,7 @@ import com.hackerrank.sample.dto.response.ItemDetailResponseDto;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 
 //Interface de display items
 public interface ItemService {

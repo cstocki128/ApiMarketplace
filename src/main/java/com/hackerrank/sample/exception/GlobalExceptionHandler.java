@@ -1,5 +1,6 @@
 package com.hackerrank.sample.exception;
 
+import io.github.resilience4j.circuitbreaker.CallNotPermittedException;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -8,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.FieldError;
 import com.hackerrank.sample.dto.response.ErrorResponseDto;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -19,6 +21,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutionException;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
@@ -92,6 +95,29 @@ public class GlobalExceptionHandler {
 
     return ResponseEntity.badRequest().body(errorResponse);
   }
+
+  @ExceptionHandler(CallNotPermittedException.class)
+  public ResponseEntity<ErrorResponseDto> handleCircuitBreaker(
+          CallNotPermittedException e) {
+
+    log.error("Circuit Breaker abierto: {}", e.getMessage());
+
+    return ResponseEntity
+            .status(503)
+            .header("Retry-After", "10")
+            .body(ErrorResponseDto.builder()
+                    .error("SERVICE_UNAVAILABLE")
+                    .status(503)
+                    .message("Servicio temporalmente no disponible")
+                    .status(HttpStatus.SERVICE_UNAVAILABLE.value())
+                    .timestamp(LocalDateTime.now())
+                    .build()
+
+            );
+  }
+
+
+
 
   @ExceptionHandler(ValidationException.class)
   public ResponseEntity<ErrorResponseDto> ValidationException(ValidationException ex) {
@@ -202,9 +228,39 @@ public class GlobalExceptionHandler {
     return ResponseEntity.badRequest().body(error);
   }
 
+  @ExceptionHandler(ServiceUnavailableException.class)
+  public ResponseEntity<ErrorResponseDto> ServiceUnavailableException(ServiceUnavailableException ex) {
+    log.error("SERVICE_UNAVAILABLE_ERROR: {}", ex.getMessage());
+
+
+    ErrorResponseDto error = ErrorResponseDto.builder()
+            .message(ex.getMessage())
+            .error("SERVICE_UNAVAILABLE_ERROR")
+            .status(HttpStatus.SERVICE_UNAVAILABLE.value())
+            .timestamp(LocalDateTime.now())
+            .build();
+
+    return ResponseEntity.status(503).body(error);
+  }
+
+  @ExceptionHandler(ExecutionException.class)
+  public ResponseEntity<ErrorResponseDto> ExecutionException(ExecutionException ex) {
+    log.error("SERVICE_UNAVAILABLE_ERROR: {}", ex.getMessage());
+
+
+    ErrorResponseDto error = ErrorResponseDto.builder()
+            .message(ex.getMessage())
+            .error("SERVICE_UNAVAILABLE_ERROR")
+            .status(HttpStatus.SERVICE_UNAVAILABLE.value())
+            .timestamp(LocalDateTime.now())
+            .build();
+
+    return ResponseEntity.status(503).body(error);
+  }
+
   @ExceptionHandler(Exception.class)
   public ResponseEntity<ErrorResponseDto> handleGeneralError(Exception ex) {
-    log.error("Unexpected error: ", ex);
+    log.error("Unexpected error: {}", ex);
 
     ErrorResponseDto error = ErrorResponseDto.builder()
             .message("An unexpected error occurred")

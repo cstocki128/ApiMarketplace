@@ -32,6 +32,53 @@ management: #Monitoreo
     tracing:
       endpoint: http://localhost:9411/api/v2/spans
 
+# Resilience, Retry y timeLimiter
+resilience4j:
+  circuitbreaker:
+    instances:
+      items:
+        sliding-window-size: 20           # Más ventana para APIs de consulta
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        minimum-number-of-calls: 10       # Mínimo antes de evaluar
+#        ignore-exceptions:
+#          - com.hackerrank.sample.exception.ItemNotFoundException
+#          - com.hackerrank.sample.exception.UserNotFoundException
+#          - com.hackerrank.sample.exception.ValidationException
+#          - com.hackerrank.sample.exception.UnauthorizedException
+#        record-exceptions:
+#          - java.io.IOException
+#          - java.sql.SQLException
+#          - java.util.concurrent.TimeoutException
+#          - org.springframework.dao.DataAccessException
+#          - org.springframework.web.client.RestClientException
+
+  retry:
+    instances:
+      items:
+        max-attempts: 3
+        wait-duration: 500ms
+        exponential-backoff-multiplier: 2
+        retry-exceptions:
+          - org.springframework.dao.DataAccessException
+          - org.springframework.dao.QueryTimeoutException
+        ignore-exceptions:
+          - com.hackerrank.sample.exception.UserNotFoundException #No tiene sentido hacer retry a este error
+          - com.hackerrank.sample.exception.ItemNotFoundException #No tiene sentido hacer retry a este error
+          - com.hackerrank.sample.exception.ValidationException
+          - com.hackerrank.sample.exception.UnauthorizedException
+
+  timelimiter:
+    instances:
+      items:
+        timeout-duration: 5s              # Más tiempo para queries complejas
+
+  bulkhead:
+    instances:
+      getAllItems: # Solo para metodo get All Items
+        max-concurrent-calls: 100         # Permitir muchas consultas paralelas
+        max-wait-duration: 200ms
+
 #Documentación Swagger UI: http://localhost:8080/swagger-ui.html
 springdoc:
   api-docs:
