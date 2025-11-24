@@ -42,3 +42,4 @@ logging:
     com.hackerrank: DEBUG
     org.springframework.web: DEBUG
     io.micrometer.tracing: DEBUG
+

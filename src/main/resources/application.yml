@@ -4,6 +4,8 @@ server:
     enabled: true
     mime-types: application/json
     min-response-size: 1024
+jwt:
+  secret: ${JWT_SECRET:miClaveSecretaSuperLargaParaJWT12345678901234567890}
 
 spring:
   application:

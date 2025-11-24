@@ -34,8 +34,8 @@ public class User { //User simplificado para no escapar del alcance del test.
 
     private String lastName;
 
-    @Column(nullable = false)
-    private String role = "USER"; //Se deberia implementar mas de un rol, pero escapa al alcance
+
+    private String role = "USER"; //Se deberia implementar más de un rol, pero escapa al alcance
 
     @Embedded
     private Picture profilePicture;
