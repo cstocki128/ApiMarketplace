@@ -38,13 +38,13 @@ git clone https://git-rba.hackerrank.com/git/666ba781-8d71-400f-9b0f-2f86d4fba38
 cd 666ba781-8d71-400f-9b0f-2f86d4fba380-v2
 
 # Compilar
-mvn clean install
+./mvnw clean install
 
 # Iniciar contenedor Zipkin (Opcional)
 docker run -d -p 9411:9411 openzipkin/zipkin
 
 # Ejecutar
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 La aplicación estará disponible en `http://localhost:8080`
@@ -105,29 +105,15 @@ Authorization: Bearer {your-token}
 
 ```bash
 # Ejecutar todos los tests
-mvn test
+./mvnw test
 
 # Tests específicos
-mvn test -Dtest=ItemIntegrationTest
-mvn test -Dtest=ItemPerformanceTest
-mvn test -Dtest=ItemResilienceIntegrationTest
-mvn test -Dtest=ItemResilienceTest
-mvn test -Dtest=ItemUnitTest
+./mvnw test -Dtest=ItemIntegrationTest
+./mvnw test -Dtest=ItemPerformanceTest
+./mvnw test -Dtest=ItemResilienceIntegrationTest
+./mvnw test -Dtest=ItemResilienceTest
+./mvnw test -Dtest=ItemUnitTest
 ```
-
-## 🛡️ Resiliencia
-
-### Circuit Breaker
-Protección automática contra fallos en cascada con estado abierto/cerrado.
-
-### Retry Policy
-Reintentos automáticos con backoff exponencial (3 intentos, 500ms base).
-
-### Bulkhead
-Aislamiento de recursos para prevenir sobrecarga (100 llamadas concurrentes).
-
-### Time Limiter
-Timeout de 5 segundos por operación.
 
 ## 📊 Observabilidad
 
