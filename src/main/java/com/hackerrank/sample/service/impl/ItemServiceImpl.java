@@ -2,6 +2,7 @@ package com.hackerrank.sample.service.impl;
 
 
 import com.hackerrank.sample.dto.ItemDto;
+import com.hackerrank.sample.dto.request.CreateItemRequestDto;
 import com.hackerrank.sample.dto.response.ItemDetailResponseDto;
 import com.hackerrank.sample.exception.ItemNotFoundException;
 import com.hackerrank.sample.exception.UserNotFoundException;
@@ -100,50 +101,6 @@ public class ItemServiceImpl implements ItemService {
                     .collect(Collectors.toList());
     }
 
-    //Se quito los fallback porque no generaban el comportamiento esperado
-//    //fallback
-//    private ItemDetailResponseDto getItemFallback(Long id, Exception e) {
-//        log.error("🔴 Fallback activado para item {}: {}", id, e.getMessage());
-//
-////        // Si es UserNotFoundException, re-lanzarla (no es fallo del sistema)
-////        if (e instanceof ItemNotFoundException) {
-////            throw (ItemNotFoundException) e;
-////        }
-//
-//        throw new ServiceUnavailableException(
-//                "Servicio temporalmente no disponible. Intente más tarde."
-//        );
-//    }
-//
-//    // Fallback
-//    private Page<ItemDto> getAllItemsFallback(int page, int size, String sortBy, Exception e) {
-//        log.error("🔴 Fallback getAllItems - page: {}, error: {}", page, e.getMessage());
-//        throw new ServiceUnavailableException(
-//                "Servicio temporalmente no disponible. Intente más tarde.");
-//    }
-//
-//    // Fallback
-//    private List<ItemDto> getSellerItemsFallback(Long sellerId, Exception e) {
-//        log.error("🔴 Fallback getSellerItems - seller: {}, error: {}",
-//                sellerId, e.getMessage());
-//
-//        // Si es UserNotFoundException, re-lanzarla (no es fallo del sistema)
-//        if (e instanceof UserNotFoundException) {
-//            throw (UserNotFoundException) e;
-//        }
-//
-//        // Para otros errores, retornar lista vacía o lanzar ServiceUnavailable
-//        throw new ServiceUnavailableException("Servicio temporalmente no disponible. Intente más tarde.");
-//    }
-//
-//    // Fallback
-//    private List<ItemDto> getItemsByPriceRangeFallback(BigDecimal min, BigDecimal max, Exception e) {
-//        log.error("🔴 Fallback getItemsByPriceRangeFallback - min: {}, max: {},  error: {}",
-//                min,max, e.getMessage());
-//
-//        // Para otros errores, retornar lista vacía o lanzar ServiceUnavailable
-//        throw new ServiceUnavailableException("Servicio temporalmente no disponible. Intente más tarde.");
-//    }
 
 
 }

@@ -5,20 +5,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="17415672-52aa-4a37-b4b8-7f19037bc7d0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/ServiceUnavailableException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/hackerrank/sample/ItemControllerPerformanceTest.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/test/java/com/hackerrank/sample/ItemResilienceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/repository/CategoryRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/hackerrank/sample/ItemIntegrationTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/hackerrank/sample/ItemPerformanceTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/hackerrank/sample/ItemResilienceIntegrationTest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/test/java/com/hackerrank/sample/ItemUnitTest.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/config/CacheConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/config/CacheConfig.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/controller/AuthController.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/controller/ItemController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/controller/ItemController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/GlobalExceptionHandler.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/service/ItemService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/service/ItemService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/ReviewDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/ReviewDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/request/CreateItemRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/request/CreateItemRequestDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/response/ItemDetailResponseDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/dto/response/ItemDetailResponseDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/mapper/ReviewMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/mapper/ReviewMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/model/Item.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/model/Item.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/repository/UserRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/repository/UserRepository.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/service/impl/ItemServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/hackerrank/sample/service/impl/ItemServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/application-prd.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application-prd.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/test/java/com/hackerrank/sample/HttpJsonDynamicUnitTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/import.sql" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/import.sql" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/hackerrank/sample/ItemControllerPerformanceTest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/com/hackerrank/sample/ItemResilienceTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/com/hackerrank/sample/ItemResilienceTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,9 +33,9 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
-        <option value="Interface" />
         <option value="Exception" />
         <option value="Class" />
+        <option value="Interface" />
       </list>
     </option>
   </component>
@@ -53,9 +58,16 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "Application.MeliTest.executor": "Run",
+    "Application.MeliTest.executor": "Debug",
     "JUnit.HttpJsonDynamicUnitTest.executor": "Run",
     "JUnit.ItemControllerPerformanceTest.executor": "Run",
+    "JUnit.ItemIntegrationTest.executor": "Run",
+    "JUnit.ItemPerformanceTest2.executor": "Run",
+    "JUnit.ItemResilienceIntegrationTest.executor": "Run",
+    "JUnit.ItemResilienceIntegrationTest.manualTest_ObserveResilienceLogs.executor": "Run",
+    "JUnit.ItemResilienceTest.executor": "Run",
+    "JUnit.ItemServiceUnitTest.executor": "Run",
+    "JUnit.ItemUnitTest.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
@@ -68,7 +80,7 @@
     "project.structure.side.proportion": "0.2"
   }
 }]]></component>
-  <component name="RunManager" selected="Application.MeliTest">
+  <component name="RunManager" selected="JUnit.ItemIntegrationTest">
     <configuration name="MeliTest" type="Application" factoryName="Application">
       <option name="MAIN_CLASS_NAME" value="com.hackerrank.sample.Application" />
       <module name="item-detail-api" />
@@ -86,7 +98,7 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="HttpJsonDynamicUnitTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="ItemIntegrationTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="item-detail-api" />
       <extension name="coverage">
         <pattern>
@@ -95,13 +107,13 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="com.hackerrank.sample" />
-      <option name="MAIN_CLASS_NAME" value="com.hackerrank.sample.HttpJsonDynamicUnitTest" />
+      <option name="MAIN_CLASS_NAME" value="com.hackerrank.sample.ItemIntegrationTest" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="ItemControllerPerformanceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+    <configuration name="ItemPerformanceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="item-detail-api" />
       <extension name="coverage">
         <pattern>
@@ -110,7 +122,52 @@
         </pattern>
       </extension>
       <option name="PACKAGE_NAME" value="com.hackerrank.sample" />
-      <option name="MAIN_CLASS_NAME" value="com.hackerrank.sample.ItemControllerPerformanceTest" />
+      <option name="MAIN_CLASS_NAME" value="com.hackerrank.sample.ItemPerformanceTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ItemResilienceIntegrationTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="item-detail-api" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.hackerrank.sample.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.hackerrank.sample" />
+      <option name="MAIN_CLASS_NAME" value="com.hackerrank.sample.ItemResilienceIntegrationTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ItemResilienceTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="item-detail-api" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.hackerrank.sample.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.hackerrank.sample" />
+      <option name="MAIN_CLASS_NAME" value="com.hackerrank.sample.ItemResilienceTest" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ItemUnitTest" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="item-detail-api" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.hackerrank.sample.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.hackerrank.sample" />
+      <option name="MAIN_CLASS_NAME" value="com.hackerrank.sample.ItemUnitTest" />
       <option name="TEST_OBJECT" value="class" />
       <method v="2">
         <option name="Make" enabled="true" />
@@ -118,13 +175,19 @@
     </configuration>
     <list>
       <item itemvalue="Application.MeliTest" />
-      <item itemvalue="JUnit.HttpJsonDynamicUnitTest" />
-      <item itemvalue="JUnit.ItemControllerPerformanceTest" />
+      <item itemvalue="JUnit.ItemIntegrationTest" />
+      <item itemvalue="JUnit.ItemPerformanceTest2" />
+      <item itemvalue="JUnit.ItemResilienceIntegrationTest" />
+      <item itemvalue="JUnit.ItemResilienceTest" />
+      <item itemvalue="JUnit.ItemUnitTest" />
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="JUnit.HttpJsonDynamicUnitTest" />
-        <item itemvalue="JUnit.ItemControllerPerformanceTest" />
+        <item itemvalue="JUnit.ItemIntegrationTest" />
+        <item itemvalue="JUnit.ItemPerformanceTest2" />
+        <item itemvalue="JUnit.ItemResilienceIntegrationTest" />
+        <item itemvalue="JUnit.ItemResilienceTest" />
+        <item itemvalue="JUnit.ItemUnitTest" />
       </list>
     </recent_temporary>
   </component>
@@ -160,17 +223,6 @@
         </entry>
       </map>
     </option>
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/com/hackerrank/sample/model/Item.java</url>
-          <line>30</line>
-          <option name="timeStamp" value="2" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

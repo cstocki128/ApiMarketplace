@@ -1,14 +1,12 @@
 package com.hackerrank.sample.mapper;
 
 import com.hackerrank.sample.dto.ReviewDto;
+import com.hackerrank.sample.dto.SellerDto;
 import com.hackerrank.sample.dto.request.CreateReviewRequestDto;
 import com.hackerrank.sample.model.Item;
 import com.hackerrank.sample.model.Review;
 import com.hackerrank.sample.model.User;
-import org.mapstruct.Context;
-import org.mapstruct.InjectionStrategy;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
+import org.mapstruct.*;
 
 import java.util.List;
 
@@ -19,12 +17,20 @@ import java.util.List;
 public interface ReviewMapper {
 
     // Entity → DTO
-    @Mapping(target = "reviewerUsername", source = "reviewer.username")
-    @Mapping(target = "reviewerFullName", expression = "java(review.getReviewer().getFullName())")
+    @Mapping(target = "reviewerDto", source = "reviewer", qualifiedByName = "mapReviewerDtoInfo")
     ReviewDto toDto(Review review);
 
     // Lista de Entity → Lista de DTO
     List<ReviewDto> toDtoList(List<Review> reviews);
 
+    @Named("mapReviewerDtoInfo")
+    default SellerDto mapReviewerDtoInfo(User reviewer) {
+        if (reviewer == null) return null;
 
+        return SellerDto.builder()
+                .username(reviewer.getUsername())
+                .email(reviewer.getEmail())
+                .fullName(reviewer.getFullName())
+                .build();
+    }
 }

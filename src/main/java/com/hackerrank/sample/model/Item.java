@@ -73,7 +73,7 @@ public class Item implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "seller_id", nullable = false)
     private User seller; //Por cuestiones de simplicidad para el test asociamos cada item a un vendedor
-                         //Ya que sino se debería implementar la funcionalidad de "Ventas" que se escapa del alcance.
+                         //Ya que si no se debería implementar la funcionalidad de "Ventas" que se escapa del alcance.
 
     @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Review> reviews = new ArrayList<>();

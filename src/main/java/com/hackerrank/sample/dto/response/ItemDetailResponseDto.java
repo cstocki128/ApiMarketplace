@@ -12,7 +12,7 @@ import java.util.*;
 @AllArgsConstructor
 @Builder
 public class ItemDetailResponseDto {
-    private String id;
+    private Long id;
     private String title;
     private String description;
     private BigDecimal price;

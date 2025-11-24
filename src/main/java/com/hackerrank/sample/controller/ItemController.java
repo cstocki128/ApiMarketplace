@@ -34,10 +34,10 @@ import java.util.concurrent.TimeUnit;
 @RestController
 @RequestMapping("/api/v1/items")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "${app.cors.allowed-origins}") //CORS policy
+//@CrossOrigin(origins = "${app.cors.allowed-origins}") //CORS policy
 @Slf4j
 @Validated
-@Tag(name = "Items", description = "Información de Items")
+@Tag(name = "Items", description = "Información de Items")  //Para este challenge solo se creará las clases necesarias para exponer servicios de muestra de datos para items.
 public class ItemController {
 
     private final ItemServiceImpl itemService;
