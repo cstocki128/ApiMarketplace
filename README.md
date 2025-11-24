@@ -35,7 +35,7 @@ MapStruct • Lombok • Maven • JUnit 5
 ```bash
 # Clonar repositorio
 git clone https://git-rba.hackerrank.com/git/666ba781-8d71-400f-9b0f-2f86d4fba380-v2
-cd MeliTest
+cd 666ba781-8d71-400f-9b0f-2f86d4fba380-v2
 
 # Compilar
 mvn clean install
